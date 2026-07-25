@@ -142,7 +142,7 @@ merge m:1 image_id using `lists', keep(master match) nogen
 
 ## License
 
-The data are released under the [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) public-domain dedication. Scientific citation is appreciated.
+The data are released under the MIT License. Scientific citation is appreciated.
 
 The bundled SwedPop PDF is third-party documentation included unchanged for reproducibility. It remains attributable to SwedPop/CEDAR and its named author.
 
