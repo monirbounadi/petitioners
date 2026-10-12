@@ -160,16 +160,7 @@ The reproduction is from Eva Andén's collection A 67:6, KvinnSam, Göteborgs un
 
 ### Version 0.2
 
-Revised occupational coding in `individuals.csv`. `lists.csv` is unchanged.
-
-- Gymnastikdirektör is coded as a gymnastics teacher (13290) instead of a catering manager (149 entries).
-- Seminarieadjunkt is coded as a teacher (13200) instead of a minister of religion (6 entries).
-- Students and apprentices, wives' titles ("-hustru") and former occupations ("f.d.") receive `-1` (321 entries).
-- OccCANINE codes 136 entries that the rules left unclassified.
-- New variables `hisco_method`, `hisco_occcanine_code` and `hisco_occcanine_prob`.
-- Rows are sorted by `image_id` and `row_number`.
-
-In total, 612 entries change HISCO code. Entries coded as teachers (HISCO 13xxx) increase from 9,434 to 9,599.
+Revised occupational coding in `individuals.csv`. `lists.csv` is unchanged. In total, 612 entries change HISCO code. Entries coded as teachers (HISCO 13xxx) increase from 9,434 to 9,599.
 
 ### Version 0.1
 
