@@ -1,6 +1,6 @@
 # Codebook: petition1913
 
-One line per signature on the Swedish women's suffrage petition of 1913-14. 350,200 lines, 43 variables. Version 1.0.2, December 2026.
+One line per signature on the Swedish women's suffrage petition of 1913-14. 350,200 lines, 43 variables. Version 1.0.3, December 2026.
 
 The names of the variables follow IPUMS where IPUMS has the same variable (SERIAL, PERNUM, NAMEFRST, NAMELAST, MARST, OCCHISCO, AGE, BIRTHYR). The file is not made or endorsed by IPUMS.
 
@@ -24,7 +24,7 @@ The names of the variables follow IPUMS where IPUMS has the same variable (SERIA
 | NAMELAST | text | 349,793 | Last name |
 | TITLE | text | 295,917 | Title as written (Fru, Fröken ...) |
 | TITLESTD | text | 296,027 | Title, harmonized |
-| MARST | number | 350,200 | Marital status inferred from the title, codes as in IPUMS International |
+| MARST | number | 350,200 | Marital status inferred from the title, or from an occupation that states it, codes as in IPUMS International |
 | OCCSTR | text | 81,061 | Occupation as written |
 | OCCSTD | text | 79,101 | Occupation, harmonized |
 | OCCHISCO | number | 350,200 | Occupation in HISCO, as coded by SwedPop; -1 no occupation recorded, 99999 unclear; empty if no code was found |
@@ -89,15 +89,15 @@ County (län) in the heading of the list, numbers as used by Statistics Sweden b
 
 ## MARST
 
-Marital status inferred from the title, codes as in IPUMS International.
+Marital status inferred from the title, or from an occupation that states it, codes as in IPUMS International.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | Single/never married | 107,431 |
-| 2 | Married/in union | 183,679 |
+| 1 | Single/never married | 108,155 |
+| 2 | Married/in union | 183,385 |
 | 3 | Separated/divorced/spouse absent | 0 |
-| 4 | Widowed | 3,911 |
-| 9 | Unknown/missing | 55,179 |
+| 4 | Widowed | 3,918 |
+| 9 | Unknown/missing | 54,742 |
 
 ## GEOPREC
 

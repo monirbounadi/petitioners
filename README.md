@@ -6,7 +6,9 @@ In September 1921, Sweden held its first parliamentary election in which women a
 
 The source material was digitized through *I demokratins namn: kvinnorna som krävde rösträtt* on FromThePage, using scanned archival volumes from the [National Archives of Sweden](https://riksarkivet.se/en). The transcriptions come from a citizen-science project launched in 2022 by Monir Bounadi and Mattias Folkestad, the authors of this harmonized data release, together with [Karl-Magnus Johansson](https://sv.wikipedia.org/wiki/Karl-Magnus_Johansson) at the [National Archives of Sweden](https://riksarkivet.se/en). About 370 contributors have participated. This release is based on the completed transcriptions as they stood on 25 December 2026. The [source images and collaborative transcriptions are available here](https://fromthepage.com/riksarkivet/i-demokratins-namn).
 
-The data cover the whole petition, with 18,735 lists and 350,200 lines, of which 349,973 have a name. Since the volunteers have finished their work, we expect this to be the last large update. Compared with earlier versions, we have filled the cells that volunteers left empty where the handwriting allows it, geocoded the address that each woman wrote, and compared the number of names in each county with the figures that the suffrage association published in 1914. Version 1.0.2 improves the coordinates, reviews the least certain AI readings and corrects a few lines that were not women.
+The data cover the whole petition, with 18,735 lists and 350,200 lines, of which 349,973 have a name. Since the volunteers have finished their work, we expect this to be the last large update. Compared with earlier versions, we have filled the cells that volunteers left empty where the handwriting allows it, geocoded the address that each woman wrote, and compared the number of names in each county with the figures that the suffrage association published in 1914. Version 1.0.2 improves the coordinates, reviews the least certain AI readings and corrects a few lines that were not women. Version 1.0.3 corrects the marital status of 1,035 women.
+
+You can search the petition by name, address, place and occupation, with a map, at [monirbounadi.com/petitioners](https://www.monirbounadi.com/petitioners/). The search page shows the same version as the files here.
 
 <p align="center">
   <img src="assets/suffrage-petitioners-cover.png" alt="Swedish suffragists at the Sixth Conference of the International Woman Suffrage Alliance, Stockholm, 1911" width="720">
@@ -23,7 +25,7 @@ If you use this data, please cite:
   title   = {Swedish Women's Suffrage Petitioners, 1913–14},
   author  = {Bounadi, Monir and Folkestad, Mattias},
   year    = {2026},
-  version = {1.0.2}
+  version = {1.0.3}
 }
 ```
 
@@ -34,7 +36,7 @@ If you use this data, please cite:
 - Retains cleaned transcriptions alongside harmonized research variables.
 - Includes harmonized counties, historical localities, and coordinates for lists and signatories.
 - Harmonizes contributions in Swedish kronor (SEK).
-- Infers IPUMS-style marital status from titles.
+- Infers IPUMS-style marital status from titles, and from occupations that state it.
 - Classifies occupations using SwedPop HISCO codes inferred from transcribed titles and occupations, with OccCANINE used for occupational strings the rules leave unclassified.
 - Says for every name, title, occupation and address whether it was read by people or by AI.
 - Includes a one-file version in the manner of IPUMS, with numeric codes, labels and quality flags.
@@ -212,6 +214,11 @@ Image source: [Folkestad, Mattias. *Power and Politics: Essays in Applied Microe
 The reproduction is from Eva Andén's collection A 67:6, KvinnSam, Göteborgs universitetsbibliotek. It shows Stockholm during the Sixth Conference of the International Woman Suffrage Alliance, 12–17 June 1911. The superimposed signatures are from the 1913–14 mass petition and were written by women in the image: Märta Tamm, Lydia Mattsson, Beth Hennings, Elin Odencrantz, Karin Pettersson, Alfhild Lamm, Barbro Wästberg, Elin Svanström, Eva Andén, Emmy Helander, Ida Fischer, and Maja Cronquist.
 
 ## Version history
+
+### Version 1.0.3
+
+- `marital_status` corrected for 1,035 women. 598 women with the title *Jungfru* had been coded as married, because the word contains *fru*. It was the title of an unmarried woman, often a maid, and they are now coded as single. The other 437 had no status although their title or occupation states one, such as *Arbetarhustru* (wife of a worker) or *Bondedotter* (daughter of a farmer).
+- Only `marital_status` and `marital_status_label` in `data/individuals.csv` and `MARST` in `ipums_style/` differ from version 1.0.2.
 
 ### Version 1.0.2
 

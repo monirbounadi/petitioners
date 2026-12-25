@@ -8,7 +8,7 @@ In short: you may use, copy and change the coordinates. If you publish a map, a 
 
 ## Attribution
 
-> Coordinates: Bounadi and Folkestad, Swedish Women's Suffrage Petitioners, 1913–14, version 1.0.1. Contains information from OpenStreetMap, © OpenStreetMap contributors, available under the Open Database License (ODbL).
+> Coordinates: Bounadi and Folkestad, Swedish Women's Suffrage Petitioners, 1913–14, version 1.0.3. Contains information from OpenStreetMap, © OpenStreetMap contributors, available under the Open Database License (ODbL).
 
 ## Sources and their licenses
 

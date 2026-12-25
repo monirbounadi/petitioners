@@ -19,7 +19,7 @@ label variable NAMEFRST "First name"
 label variable NAMELAST "Last name"
 label variable TITLE "Title as written (Fru, Fröken ...)"
 label variable TITLESTD "Title, harmonized"
-label variable MARST "Marital status inferred from the title, codes as in IPUMS International"
+label variable MARST "Marital status inferred from the title, or from an occupation that states it, co"
 label define MARST_lbl 1 "Single/never married" 2 "Married/in union" 3 "Separated/divorced/spouse absent" 4 "Widowed" 9 "Unknown/missing"
 label values MARST MARST_lbl
 label variable OCCSTR "Occupation as written"
