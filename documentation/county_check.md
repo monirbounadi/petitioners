@@ -1,6 +1,6 @@
-# Check against the totals of 1914
+# Comparison with the totals of 1914
 
-The petition was handed to parliament on 2 July 1914 in 30 bound volumes. All 30 are on FromThePage, and so are all counties. Gulli Petrini published the number of names per county a month later in *Rösträtt för kvinnor*, [no. 15, 1 August 1914](https://runeberg.org/rostrattkv/3/0088.html). The total, and the numbers of married and unmarried women, are also in [no. 14, 15 July 1914](https://runeberg.org/rostrattkv/3/0083.html).
+NAWS published the number of names per county in *Rösträtt för kvinnor*, [no. 15, 1 August 1914](https://runeberg.org/rostrattkv/3/0088.html). Counties are the volumes of the petition. Stockholm is one row, since its volumes mix city and county. The table is also in `data/county_check.csv`.
 
 | County | Lists | Names in the data | Sum of the numbers at the foot | Published 1914 | Data minus published | Percent |
 |---|---:|---:|---:|---:|---:|---:|
@@ -30,16 +30,9 @@ The petition was handed to parliament on 2 July 1914 in 30 bound volumes. All 30
 | Gotland | 74 | 1,238 | 1,239 | 1,240 | −2 | −0.2 |
 | **All** | **18,735** | **349,973** | **349,931** | **351,454** | **−1,481** | **−0.4** |
 
-The counties are the volumes of the petition, so a list that was bound with another county counts there. Stockholm is one row, since the volumes mix city and county.
+- **Nothing seems to be missing from the lists.** All 30 volumes are in the data, no list is there twice, and the numbers stated at the foot of the lists agree with ours. Thirteen image numbers are missing on FromThePage. If all were full lists, they would hold about 300 names.
+- **Stockholm.** 1,054 of the 1,481 names are missing here, most of them in the county outside the city. Either some lists were counted in 1914 but never bound, or the published number is too high. We cannot tell which.
+- **Women abroad.** Five lists from Bremen, Dresden, England, London and Alexandria hold 70 names. They count with the volumes they are bound in, four in Stockholm and one in Göteborg.
+- **Marital status.** NAWS counted 186,517 married and 119,693 unmarried women, 45,244 who did not say, and 71,134 with an occupation ([no. 14, 15 July 1914](https://runeberg.org/rostrattkv/3/0083.html)). The data have 181,755 married, 3,917 widowed, 111,845 unmarried and 52,456 unknown, and 81,042 with something written under occupation.
 
-**What we looked at.** The volumes have 18,774 pages on FromThePage. 18,735 are in the data. We had Claude compare the other 39 with their pictures. They are blank, notes, pasted slips, or a second photograph of a list that we already have. No list is in the data twice. Thirteen image numbers are missing from the series on FromThePage. Most are beside a pasted slip, so they are probably pictures of slips. If all thirteen were full lists, they would hold about 300 names.
-
-**What the check changed.** Volunteers had not entered a number of names for 231 lists. Claude read the number in the picture of each. All but two agreed with the data, and on those two we found 11 women who had not been entered. Two lists that earlier versions had dropped as duplicates were not duplicates, and a woman on a third list had been left out by mistake. All 44 are now in the data.
-
-**What is left.** The gap is 1,481 names, and 1,054 of them are in Stockholm. The lists do not show that anything is missing, since the numbers at the foot agree with our count.
-
-**Stockholm.** We looked closer at Stockholm for version 1.0.2. The article gives 50,806 names for the city, which leaves 14,026 for the county around it. Our lists headed by the city hold 50,461 names and those headed by the county 13,057, so most of the gap is in the county. No list in any other volume is headed by Stockholm. The printed numbers on the lists do not reveal a missing bundle either. Many of them never came back, but the empty stretches are no longer in Stockholm's series than in those of other counties. We found no correction in the later issues that we read. What remains is that lists were counted in 1914 but never bound, or that the published number is too high. We cannot tell which.
-
-**Women abroad.** Five lists came from other countries: Bremen, Dresden, England, London and Alexandria. They hold 70 names. The published table has no line for them, and its counties add up to the total, so they were either counted with a county or left out. We count them with their volumes, four lists with Stockholm and one with Göteborg. If the association left them out, the gap in Stockholm is larger, not smaller.
-
-**Other totals.** The association also counted 186,517 married and 119,693 unmarried women, 45,244 who did not say, and 71,134 with an occupation. From the titles, and from occupations that state it, we get 181,755 married, 3,917 widowed and 111,845 unmarried women, and 52,456 whose status we cannot tell. 81,042 have something written under occupation. We count *jungfru* (maid) as unmarried, also when it is given as an occupation, because 93 percent of these women were unmarried in the census of 1910. Other occupations are not evidence of marital status.
+The comparison led us to 44 women whom earlier versions had left out. They have been in the data since version 1.0.

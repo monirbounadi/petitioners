@@ -1,8 +1,8 @@
 # What AI has read
 
-Volunteers transcribed the petition. We let AI read only the cells that they had left empty or marked with a question mark. There are 6,037 such cells, and `data/ai_readings.csv` has one line for each: the volunteers' text, the AI's reading, the value we use, and a link to the picture.
+AI read only the 6,037 cells that volunteers had left empty or marked with a question mark. `data/ai_readings.csv` has one line for each, with the volunteers' text, the AI's readings, the value we use and a link to the picture.
 
-## The flags
+## Flags
 
 | Flag | Meaning | First name | Last name | Title | Occupation | Address |
 |---:|---|---:|---:|---:|---:|---:|
@@ -19,46 +19,28 @@ Volunteers transcribed the petition. We let AI read only the cells that they had
 | 10 | Volunteers in doubt, AI gave no usable reading, volunteers' text kept | 59 | 65 | 14 | 62 | 271 |
 | 11 | Volunteers' text, moved from another column or line by AI | 31 | 70 | 4 | 1 | 2 |
 
-With flags 1, 2 and 10 the value is the volunteers' own. Flag 11 is also their text, but it stood in the wrong column, for example a whole name under first name, or on the line above. With flag 3 they had read some of the letters and AI added the rest. Flags 4, 5 and 6 are AI alone.
+## Method
 
-## How it was done
+- **Missing names.** Two models read each name without seeing the other's answer: the Swedish Lion, the handwriting model of the National Archives, and Claude Sonnet. If they agree, the flag is 4. If they differ, it is 5 or 6.
+- **Difficult lines.** Claude Opus read lines that the two could not read or had mixed up (flag 6). For version 1.0.2 it also read the names with flag 5 or 6 again, without seeing the earlier readings. Confirmed names moved up one flag, and 19 names were changed.
+- **Missing women.** Where a list had fewer names than the number stated at its foot, AI looked for the rest. This gave 81 women (`added_by_ai`).
+- **Question marks.** The Swedish Lion read these cells. It completes a name that volunteers had read in part if its probability is at least 0.95 (flag 3). Otherwise the volunteers' text stands. Treat names with flag 2 as uncertain.
+- **Titles, occupations and addresses.** The Swedish Lion's reading is used only if volunteers have the same words on other lists.
 
-1. We downloaded the volunteers' text again on 25 December 2026.
-2. Each list states its number of names at the foot. If the data had fewer, AI looked for the women who were missing, and a larger model compared each one with the picture.
-3. Two models read each missing name without seeing the other's answer: the Swedish Lion, which is the handwriting model of the National Archives of Sweden, and Claude Sonnet. We ran the Lion on our own computer, the larger model in a version trained further on names in a Swedish census.
-4. The Lion alone read names, titles, occupations and addresses with a question mark.
-5. Claude Opus read the difficult lines: those where the two readers seemed to have looked at different lines, those that could not be cut out of the picture, and those that neither could read. These have flag 6.
-6. For version 1.0.2, Claude Opus read the names with flag 5 or 6 a third time. It saw the line in the picture, but not the earlier readings.
+No model was trained on the petition. The Lion weighs how common a name is in Sweden, but it was told nothing about who lived where.
 
-The Lion weighs its reading against how common a name is in Sweden. It was told nothing about who lived where. A reading is therefore not pulled toward a match in the census. No model was trained on the petition or its transcriptions.
+## Accuracy
 
-## How often is it right?
+We hid names that volunteers had read with certainty and let the AI read them. Difficult names are those that volunteers first gave up on and later solved.
 
-We took names that volunteers had read with certainty, hid them, and let the AI read the picture. The difficult names are those that volunteers first gave up on and later solved. They are closest to the cells we fill.
+| Case | Flag | Right |
+|---|---:|---:|
+| Both models agree, ordinary names | 4 | 86 of 89 (97%) |
+| Both models agree, difficult names | 4 | 43 of 50 (86%) |
+| Volunteers read some of the letters | 3 | 101 of 105 (96%) |
+| Models differ, second model sure | 5 | 8 of 14 (57%) |
+| Models differ, second model less sure | 6 | 17 of 39 (44%) |
 
-| Case | Flag | Difficult names | Ordinary names |
-|---|---:|---:|---:|
-| Both readers agree | 4 | 43 of 50 (86%) | 86 of 89 (97%) |
-| They differ, the second reader is sure | 5 | 8 of 14 (57%), both kinds together | |
-| They differ, the second reader is less sure | 6 | 17 of 39 (44%), both kinds together | |
-| Volunteers read some of the letters | 3 | 101 of 105 (96%), both kinds together | |
+The tests are small, and the one for flag 3 is too easy, since we chose which letters to hide. In 24 real cells with flag 3, 22 were right.
 
-Flags 5 and 6 are where the first two readers disagree, and the third reading was meant for them. We mixed 48 hidden names among the real ones. The third reader was right in 27 of the 30 where it was sure of itself, in 7 of 10 where it was less sure, and in 1 of 7 where it was unsure. If it gave the same name as the second reader, and was not unsure, the name was right in 31 of 35 cases. We used it as follows for 283 names:
-
-- If it gave the name that we already used, and was not unsure, the flag moved up one step: 6 to 5, or 5 to 4.
-- If it agreed with the Swedish Lion against our name, or if an enlarged picture settled the matter, we changed the name. This was done for 19 names, which have flag 5 or 6.
-- Otherwise the name stands, with its flag.
-
-The columns `reading_third_blind` and `certainty_third_blind` in `data/ai_readings.csv` give its answers. A few names could not be read a third time, since we lack a good picture of the line.
-
-The tests are small. The last one is also too easy, since we chose which letters to hide. In 24 real cells that we compared with the picture, 22 were right. Completions with a model probability below 0.95 were right in only 5 of 16, so we do not use them. They are suggestions with flag 2.
-
-The AI is a poor judge of the volunteers. In 29 cases a volunteer had given a whole name with a question mark and we knew the answer. Where the AI agreed, the name was right in 4 of 5 cases. Where it did not, the volunteers were right in 6 of 22 and the AI in 4 of 22. We therefore keep the volunteers' reading. Treat a name with flag 2 as uncertain.
-
-Titles, occupations and addresses had one reader, not two. In a test of 50 cells of each kind, 35 titles, 29 occupations and 33 addresses were right or nearly right. We use such a reading only if volunteers have the same words on other lists, and it then has flag 6. If volunteers had read a part of the cell, their text stands and the AI's reading is only in `ai_readings.csv`. Of 21 such readings that we compared with the picture, about 13 were right.
-
-Flag 7 means that nothing is written, for example no first name for "Fru Falk". It is also used where volunteers had typed a remark or printed text as a name; `line_note` in `individuals.csv` says so. We compared 30 of these with the picture, and all were right.
-
-## What is still missing
-
-204 first names and 165 last names are on the lists, but nobody can read them. The pencil is faint, the hand is unclear, or the name is crossed out. 53 of the first names are hidden in the binding of the volumes, and for those we give no guess.
+204 first names and 165 last names remain unreadable: faint pencil, an unclear hand, or a name that is crossed out or hidden in the binding.
