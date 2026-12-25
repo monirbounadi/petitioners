@@ -1,6 +1,6 @@
 * Reads petition1913.csv and puts the labels on. Run in the folder of the file.
 clear
-import delimited "petition1913.csv", varnames(1) case(preserve) encoding("utf-8") stringcols(5 6 10 13 14 15 16 18 19 21 26 27 29 34) clear
+import delimited "petition1913.csv", varnames(1) case(preserve) encoding("utf-8") stringcols(5 6 10 13 14 15 16 18 19 21 26 27 29 31 36) clear
 label variable YEAR "Year of the petition (signatures were collected in 1913 and 1914)"
 label variable SERIAL "List number: last three digits of the archive volume, then four digits for the i"
 label variable PERNUM "Number of the signature within the list; SERIAL and PERNUM together identify a l"
@@ -42,6 +42,10 @@ label variable PARFROM "How the parish of 1914 was found"
 label define PARFROM_lbl 1 "The map of parishes: the parish around the point" 2 "The census of 1910: the parish where most women with addresses nearby are recorded" 9 "Not located"
 label values PARFROM PARFROM_lbl
 label variable COUNTRY "Country of the address, today; empty if she could not be located"
+label variable AREA "Whether the address is known only as an area; the point is then a best guess in "
+label define AREA_lbl 0 "No, the point is the address or as near as we know" 1 "The parish of 1914" 2 "The town of 1914, which has several parishes" 9 "Not located"
+label values AREA AREA_lbl
+label variable AREACODE "Code of the area in data/areas_1914.geojson; empty if the address is a point"
 label variable AGE "Age in years, where written"
 label variable BIRTHYR "Year of birth, where written"
 label variable CONTRIB "Contribution in Swedish kronor; an empty cell on the list counts as 0"

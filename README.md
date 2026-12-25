@@ -6,7 +6,7 @@ In September 1921, Sweden held its first parliamentary election in which women a
 
 The source material was digitized through *I demokratins namn: kvinnorna som krävde rösträtt* on FromThePage, using scanned archival volumes from the [National Archives of Sweden](https://riksarkivet.se/en). The transcriptions come from a citizen-science project launched in 2022 by Monir Bounadi and Mattias Folkestad, the authors of this harmonized data release, together with [Karl-Magnus Johansson](https://sv.wikipedia.org/wiki/Karl-Magnus_Johansson) at the [National Archives of Sweden](https://riksarkivet.se/en). About 370 contributors have participated. This release is based on the completed transcriptions as they stood on 25 December 2026. The [source images and collaborative transcriptions are available here](https://fromthepage.com/riksarkivet/i-demokratins-namn).
 
-The data cover the whole petition, with 18,735 lists and 350,200 lines, of which 349,973 have a name. Since the volunteers have finished their work, we expect this to be the last large update. Compared with earlier versions, we have filled the cells that volunteers left empty where the handwriting allows it, geocoded the address that each woman wrote, and compared the number of names in each county with the figures that the suffrage association published in 1914. Version 1.0.2 improves the coordinates, reviews the least certain AI readings and corrects a few lines that were not women. Version 1.0.3 corrects the marital status of 1,035 women.
+The data cover the whole petition, with 18,735 lists and 350,200 lines, of which 349,973 have a name. Since the volunteers have finished their work, we expect this to be the last large update. Compared with earlier versions, we have filled the cells that volunteers left empty where the handwriting allows it, geocoded the address that each woman wrote, and compared the number of names in each county with the figures that the suffrage association published in 1914. Version 1.0.2 improves the coordinates, reviews the least certain AI readings and corrects a few lines that were not women. Versions 1.0.3 and 1.0.4 correct the marital status of 4,895 women. Since version 1.0.4, the same address on lists from the same place always has the same point, and where we know only the parish or the town of a woman, the data say so and give its borders.
 
 You can search the petition by name, address, place and occupation, with a map, at [monirbounadi.com/petitioners](https://www.monirbounadi.com/petitioners/). The search page shows the same version as the files here.
 
@@ -25,7 +25,7 @@ If you use this data, please cite:
   title   = {Swedish Women's Suffrage Petitioners, 1913–14},
   author  = {Bounadi, Monir and Folkestad, Mattias},
   year    = {2026},
-  version = {1.0.3}
+  version = {1.0.4}
 }
 ```
 
@@ -69,11 +69,11 @@ The coordinates in `data/geocoding.csv` refer to the address that each woman wro
 
 | `precision` | Signatories | Percent |
 |---|---:|---:|
-| `house`: house number | 59,227 | 16.9 |
-| `street`: the street, but not the exact house | 47,745 | 13.6 |
-| `place`: village, farm or town | 178,586 | 51.0 |
-| `town`: the street or block is not on the map | 24,272 | 6.9 |
-| `parish` | 16,899 | 4.8 |
+| `house`: house number | 60,045 | 17.1 |
+| `street`: the street, but not the exact house | 46,960 | 13.4 |
+| `place`: village, farm or town | 178,773 | 51.0 |
+| `town`: the street or block is not on the map | 24,141 | 6.9 |
+| `parish` | 16,810 | 4.8 |
 | `list`: no address, place of the list | 13,105 | 3.7 |
 | `none` | 10,366 | 3.0 |
 
@@ -115,12 +115,13 @@ Key measurement notes:
 | `data/individuals.csv` | Petitioner | 350,200 |
 | `data/lists.csv` | Petition list | 18,735 |
 | `data/geocoding.csv` | Petitioner | 350,200 |
+| `data/areas_1914.geojson` | Parish or town of 1914, with its borders | 2,547 |
 | `data/ai_readings.csv` | Cell read by AI | 6,037 |
 | `data/county_check.csv` | County | 24 |
 
 The IPUMS-style file is the easiest one to start with. Its variables are described in `ipums_style/codebook.md`, and their names follow IPUMS where IPUMS has the same variable. The file is not made or endorsed by IPUMS.
 
-`lists.csv` and `individuals.csv` merge one-to-many using `image_id`. `individuals.csv` and `geocoding.csv` merge one-to-one using `entry_id`.
+`lists.csv` and `individuals.csv` merge one-to-many using `image_id`. `individuals.csv` and `geocoding.csv` merge one-to-one using `entry_id`. `geocoding.csv` and `areas_1914.geojson` merge many-to-one using `area_code`.
 
 Important variables in `lists.csv` include:
 
@@ -203,7 +204,7 @@ keep if AINAME == 0 & inlist(GEOPREC, 1, 2, 3)
 
 ## License
 
-The data are released under CC0 1.0, with one exception: the coordinates. Some of them come from OpenStreetMap, whose license requires that a database built on it stays open. `data/geocoding.csv`, the coordinates in `data/lists.csv`, and the variables `PLACELAT`, `PLACELON`, `LAT`, `LON`, `GEOPREC`, `GEOBASIS`, `PARISH14`, `PARCODE`, `PARFROM` and `COUNTRY` in the IPUMS-style file are therefore under the Open Database License (ODbL) 1.0. Papers, maps and tables made with them only need the attribution in [LICENSE-geocoding.md](LICENSE-geocoding.md).
+The data are released under CC0 1.0, with one exception: the coordinates. Some of them come from OpenStreetMap, whose license requires that a database built on it stays open. `data/geocoding.csv`, the coordinates in `data/lists.csv`, and the variables `PLACELAT`, `PLACELON`, `LAT`, `LON`, `GEOPREC`, `GEOBASIS`, `PARISH14`, `PARCODE`, `PARFROM`, `COUNTRY`, `AREA` and `AREACODE` in the IPUMS-style file are therefore under the Open Database License (ODbL) 1.0. Papers, maps and tables made with them only need the attribution in [LICENSE-geocoding.md](LICENSE-geocoding.md).
 
 The SwedPop PDF in `documentation/hisco/` is third-party documentation, included unchanged. It remains attributable to SwedPop/CEDAR and its named author.
 
@@ -215,6 +216,12 @@ The reproduction is from Eva Andén's collection A 67:6, KvinnSam, Göteborgs un
 
 ## Version history
 
+### Version 1.0.4
+
+- The same address on lists from the same place now has the same point. It could have several before, because the gazetteers disagree about where a village lies or because the house number was written as "7.b." and not "7 b". 9,648 women and 609 lists have another point. The median shift is 0.4 km.
+- New columns `area` and `area_code` in `data/geocoding.csv`, `AREA` and `AREACODE` in `ipums_style/`, and a new file with borders, `data/areas_1914.geojson`. For 114,939 women we know only the parish or the town. The point is then a best guess, and the area is what we know.
+- `marital_status` corrected for 3,860 women. The title *Fr.* had been read as *Fru* (Mrs). In the census of 1910, five in six of the women with this title were unmarried, so it is short for *Fröken* (Miss). 1,778 women are now coded as single, and `title_harmonized` is changed accordingly. 158 women with a title from their husband, such as *Doktorinna* or *Prostinna*, had no status and are now coded as married. 1,924 women who gave *Jungfru* as their occupation are now single, as those who gave it as their title already were.
+
 ### Version 1.0.3
 
 - `marital_status` corrected for 1,035 women. 598 women with the title *Jungfru* had been coded as married, because the word contains *fru*. It was the title of an unmarried woman, often a maid, and they are now coded as single. The other 437 had no status although their title or occupation states one, such as *Arbetarhustru* (wife of a worker) or *Bondedotter* (daughter of a farmer).
@@ -222,8 +229,8 @@ The reproduction is from Eva Andén's collection A 67:6, KvinnSam, Göteborgs un
 
 ### Version 1.0.2
 
-- Better coordinates for 57,297 women. For 51,349 women outside Stockholm, the point now follows the house number, where earlier versions used the middle of the street. The same number is on the map for 25,012 of them. In Stockholm, 3,333 women now stand beside the block that the calendar of 1914 gives for their house. 2,189 women have moved more than 3 km, mostly because the earlier place was a namesake.
-- The parish of 1914 has changed for 17,549 women, mostly in towns with several parishes. New column `parish_from`.
+- Better coordinates for 66,402 women. For 51,349 women outside Stockholm, the point now follows the house number, where earlier versions used the middle of the street. The same number is on the map for 25,012 of them. In Stockholm, 3,333 women now stand beside the block that the calendar of 1914 gives for their house. 2,248 women have moved more than 3 km, mostly because the earlier place was a namesake.
+- The parish of 1914 has changed for 17,629 women, mostly in towns with several parishes. New column `parish_from`.
 - New column `country`. 94 women signed from abroad.
 - Streets that no longer exist now have `precision` equal to `street`. It used to be `place`.
 - The names with flag 5 or 6 were read a third time. 19 names have changed, and the third reading is in `data/ai_readings.csv`.

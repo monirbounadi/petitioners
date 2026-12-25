@@ -14,9 +14,12 @@ The difficulty is that Swedish place names repeat. The national register of plac
 8. **The parish of a village.** If the women of a village are found by name in another parish than ours in 1910, the village is moved there. We require at least three women with rare names in that parish, three times as many as in ours, and a quarter of all of them. This settles namesakes, and land that changed parish after 1914.
 9. **Abroad.** Women on a list headed by a place abroad are placed in the town that they wrote, or in that of the heading. On Swedish lists we require a foreign town together with a street, a district or a country. Only "London" or "England" is not enough, unless the list is headed by a town, since many crofts have such names. These women have `ambiguous` equal to 1, and so have the women whom we place in London because their list is headed only "England". Women on the lists from abroad who wrote an address in Sweden are placed there. Points for foreign towns are from Wikidata, and if we know only the country there is no point.
 
+10. **One address, one point.** Women who wrote the same address on lists from the same place get the same point. If the first nine rules gave them different ones, we take the most exact, then the one that most women have. Capitals, points and brackets do not count. In the same way, a house number has one point, and so has a place in a parish where the points of the gazetteers are within 3 km of each other.
+11. **Areas.** Often we know only the parish or the town. It is so if no source has the farm or the street, if she wrote no address, and if she wrote only the name of the parish or the town: a woman who wrote "Mora" may have lived in the village by the church or anywhere in the parish. For these 114,939 women, `area_code` points to the borders in `data/areas_1914.geojson`. The area is the parish of 1914, or the whole town if it has several parishes. The point is our best guess within it. Use the area if you need to know how sure the location is.
+
 Rules 7 and 8 use the census of 1910. Researchers who link the petition to that census should know this, since a part of the agreement in parish is then by construction. `parish_from` equal to `census` marks these women.
 
-Rules 6 to 9 are new in version 1.0.2. No address was placed by hand. If a rule was wrong, we changed the rule.
+Rules 6 to 9 are new in version 1.0.2, and rules 10 and 11 in version 1.0.4. No address was placed by hand. If a rule was wrong, we changed the rule.
 
 ## The columns of `data/geocoding.csv`
 
@@ -28,12 +31,29 @@ Rules 6 to 9 are new in version 1.0.2. No address was placed by hand. If a rule 
 | `basis` | `address`; `address_is_list_place`, if she wrote the same place as in the heading; `list`; `none` |
 | `parish_1914`, `parish_1914_code` | Parish of 1914, with the code of the National Archives |
 | `parish_from` | `map`, the parish around the point; `census`, the parish of the census of 1910 according to rule 7 or 8 |
+| `area` | `parish` or `town` if we know only that she lived somewhere in it (rule 11). Empty if the point is that of her address, or if she could not be located or lived abroad |
+| `area_code` | The area in `areas_1914.geojson`. For a parish it is `parish_1914_code` |
 | `country` | Country today. Empty if the woman could not be located |
 | `matched_name` | The name in the gazetteer or register |
 | `point_source` | Where the point comes from, see below |
 | `distance_to_list_km` | Distance to the place in the heading |
 | `ambiguous` | 1 if several places fit about equally well |
 | `located_in_v1` | 1 for 208 lines that were added or got another address late, and were placed with a simpler look-up in the same registers |
+
+## The areas
+
+`data/areas_1914.geojson` has 2,547 polygons: all parishes of 1914, and the 14 towns with several parishes. Each has `area_code`, `name`, `type` and `km2`. The borders come from the National Archives through histmaps, with corrections of our own, and are simplified to about 60 meters. Around towns they can be those of a later year, because the maps rarely follow land that a town took in before 1950.
+
+| `precision` | An area | A point |
+|---|---:|---:|
+| `house` | 0 | 60,045 |
+| `street` | 0 | 46,960 |
+| `place` | 60,953 | 117,820 |
+| `town` | 24,080 | 61 |
+| `parish` | 16,810 | 0 |
+| `list` | 13,096 | 9 |
+
+Why keep a point at all? Of the women whom we find in the census of 1910, and of whom we know only the parish, 57 percent lived within 1 km of our point, which is mostly that of the list. Only 22 percent lived that near the middle of the parish.
 
 ## How good is it?
 
@@ -65,18 +85,18 @@ Three limits remain. First, in towns with several parishes, the parish is known 
 
 | `point_source` | Source | Signatories |
 |---|---|---:|
-| OpenStreetMap | OpenStreetMap: streets, and small places that the others lack | 75,983 |
-| Statistics Sweden | Statistics Sweden, urban areas (tätorter) | 75,531 |
-| SwedPop | SwedPop Parish Register 2.0, which gave the places of about half of the lists | 55,191 |
-| Stockholm 1914 | Stockholm by house number: the address calendar of 1914 and the city map of 1913 (Stockholmskällan), with street lines from OpenStreetMap | 42,849 |
-| TORA | TORA, National Archives of Sweden | 35,334 |
-| Wikidata | Wikidata | 29,564 |
-| GeoNames | GeoNames | 22,137 |
-| Census 1910 | Places in the census of 1910 that no gazetteer has | 1,434 |
-| Ortnamnsregistret | The place-name register of the Institute for Language and Folklore | 1,069 |
+| OpenStreetMap | OpenStreetMap: streets, and small places that the others lack | 75,890 |
+| Statistics Sweden | Statistics Sweden, urban areas (tätorter) | 74,586 |
+| SwedPop | SwedPop Parish Register 2.0, which gave the places of about half of the lists | 57,322 |
+| Stockholm 1914 | Stockholm by house number: the address calendar of 1914 and the city map of 1913 (Stockholmskällan), with street lines from OpenStreetMap | 42,800 |
+| TORA | TORA, National Archives of Sweden | 34,511 |
+| Wikidata | Wikidata | 29,251 |
+| GeoNames | GeoNames | 22,195 |
+| Census 1910 | Places in the census of 1910 that no gazetteer has | 1,443 |
+| Ortnamnsregistret | The place-name register of the Institute for Language and Folklore | 1,080 |
 | Rosenberg | Rosenberg's geographical dictionary of 1882–83 | 305 |
-| Parish map 1914 | Parish maps of the National Archives | 222 |
-| Project | Worked out by us, mostly for a house or farm named like its parish | 215 |
+| Parish map 1914 | Parish maps of the National Archives | 237 |
+| Project | Worked out by us, mostly for a house or farm named like its parish | 214 |
 
 ## The points of the lists
 

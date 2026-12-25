@@ -1,6 +1,6 @@
 # Codebook: petition1913
 
-One line per signature on the Swedish women's suffrage petition of 1913-14. 350,200 lines, 43 variables. Version 1.0.3, December 2026.
+One line per signature on the Swedish women's suffrage petition of 1913-14. 350,200 lines, 45 variables. Version 1.0.4, December 2026.
 
 The names of the variables follow IPUMS where IPUMS has the same variable (SERIAL, PERNUM, NAMEFRST, NAMELAST, MARST, OCCHISCO, AGE, BIRTHYR). The file is not made or endorsed by IPUMS.
 
@@ -37,6 +37,8 @@ The names of the variables follow IPUMS where IPUMS has the same variable (SERIA
 | PARCODE | text | 339,741 | Code of the parish of 1914 in the National Archives of Sweden |
 | PARFROM | number | 350,200 | How the parish of 1914 was found |
 | COUNTRY | text | 339,837 | Country of the address, today; empty if she could not be located |
+| AREA | number | 350,200 | Whether the address is known only as an area; the point is then a best guess in it |
+| AREACODE | text | 114,939 | Code of the area in data/areas_1914.geojson; empty if the address is a point |
 | AGE | number | 648 | Age in years, where written |
 | BIRTHYR | number | 5,325 | Year of birth, where written |
 | CONTRIB | number | 350,188 | Contribution in Swedish kronor; an empty cell on the list counts as 0 |
@@ -93,11 +95,11 @@ Marital status inferred from the title, or from an occupation that states it, co
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | Single/never married | 108,155 |
-| 2 | Married/in union | 183,385 |
+| 1 | Single/never married | 111,857 |
+| 2 | Married/in union | 181,765 |
 | 3 | Separated/divorced/spouse absent | 0 |
 | 4 | Widowed | 3,918 |
-| 9 | Unknown/missing | 54,742 |
+| 9 | Unknown/missing | 52,660 |
 
 ## GEOPREC
 
@@ -105,11 +107,11 @@ What the point stands for.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | House number | 59,227 |
-| 2 | Street, but not the exact house | 47,745 |
-| 3 | Village, farm or other named place | 178,586 |
-| 4 | Parish | 16,899 |
-| 5 | Town: street or block not found | 24,272 |
+| 1 | House number | 60,045 |
+| 2 | Street, but not the exact house | 46,960 |
+| 3 | Village, farm or other named place | 178,773 |
+| 4 | Parish | 16,810 |
+| 5 | Town: street or block not found | 24,141 |
 | 6 | Place in the heading of the list, because no address was written | 13,105 |
 | 9 | Not located | 10,366 |
 
@@ -119,8 +121,8 @@ What the point is based on.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | Address | 224,534 |
-| 2 | Address, which is the same place as the heading of the list | 102,195 |
+| 1 | Address | 224,538 |
+| 2 | Address, which is the same place as the heading of the list | 102,191 |
 | 3 | Heading of the list | 13,105 |
 | 9 | Not located | 10,366 |
 
@@ -130,9 +132,20 @@ How the parish of 1914 was found.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | The map of parishes: the parish around the point | 235,779 |
-| 2 | The census of 1910: the parish where most women with addresses nearby are recorded | 103,962 |
+| 1 | The map of parishes: the parish around the point | 235,749 |
+| 2 | The census of 1910: the parish where most women with addresses nearby are recorded | 103,992 |
 | 9 | Not located | 10,459 |
+
+## AREA
+
+Whether the address is known only as an area; the point is then a best guess in it.
+
+| Code | Label | Lines |
+|---:|---|---:|
+| 0 | No, the point is the address or as near as we know | 224,895 |
+| 1 | The parish of 1914 | 97,960 |
+| 2 | The town of 1914, which has several parishes | 16,979 |
+| 9 | Not located | 10,366 |
 
 ## CROSSED
 
