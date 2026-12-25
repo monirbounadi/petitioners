@@ -116,8 +116,8 @@ What the point is based on.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | Address | 221,165 |
-| 2 | Address, which is the same place as the heading of the list | 105,485 |
+| 1 | Address | 222,747 |
+| 2 | Address, which is the same place as the heading of the list | 103,903 |
 | 3 | Heading of the list | 13,105 |
 | 9 | Not located | 10,445 |
 

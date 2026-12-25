@@ -10,6 +10,8 @@ The difficulty is that Swedish place names repeat. The national register of plac
 4. **Addresses far from the list.** Some women signed away from home. We accept a parish farther away if the other names on the sheet point to it, or if only one parish has the name.
 5. **The point.** It comes from a gazetteer. If no gazetteer has one, we know only the parish. The point is then that of the list, if it is in the parish, and otherwise the middle of the parish.
 
+Some lists are headed by a small place and then a larger one, such as "Mårbacka, Sunne". A woman who wrote the first of them is placed there, if a gazetteer has it within 10 km of the point of the list. This was corrected in version 1.0.1.
+
 No address was placed by hand. If a rule was wrong, we changed the rule.
 
 ## The columns of `data/geocoding.csv`
@@ -41,13 +43,13 @@ The test covers farms and villages. It says nothing about streets and house numb
 
 | `point_source` | Source | Signatories |
 |---|---|---:|
-| OpenStreetMap | OpenStreetMap: streets, and small places that the others lack | 76,051 |
-| Statistics Sweden | Statistics Sweden, urban areas (tätorter) | 73,724 |
-| SwedPop | SwedPop Parish Register 2.0, which gave the places of about half of the lists | 56,309 |
+| OpenStreetMap | OpenStreetMap: streets, and small places that the others lack | 76,034 |
+| Statistics Sweden | Statistics Sweden, urban areas (tätorter) | 74,635 |
+| SwedPop | SwedPop Parish Register 2.0, which gave the places of about half of the lists | 56,193 |
 | Stockholm 1914 | Stockholm by house number: the address calendar of 1914 and the city map of 1913 (Stockholmskällan), with street lines from OpenStreetMap | 42,849 |
-| TORA | TORA, National Archives of Sweden | 36,202 |
-| Wikidata | Wikidata | 30,176 |
-| GeoNames | GeoNames | 22,025 |
+| TORA | TORA, National Archives of Sweden | 35,745 |
+| Wikidata | Wikidata | 29,763 |
+| GeoNames | GeoNames | 22,117 |
 | Ortnamnsregistret | The place-name register of the Institute for Language and Folklore | 1,110 |
 | Census 1910 | Places in the census of 1910 that no gazetteer has | 567 |
 | Rosenberg | Rosenberg's geographical dictionary of 1882–83 | 305 |
