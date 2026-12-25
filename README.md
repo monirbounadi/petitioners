@@ -6,7 +6,7 @@ In September 1921, Sweden held its first parliamentary election in which women a
 
 The source material was digitized through *I demokratins namn: kvinnorna som krävde rösträtt* on FromThePage, using scanned archival volumes from the [National Archives of Sweden](https://riksarkivet.se/en). The transcriptions come from a citizen-science project launched in 2022 by Monir Bounadi and Mattias Folkestad, the authors of this harmonized data release, together with [Karl-Magnus Johansson](https://sv.wikipedia.org/wiki/Karl-Magnus_Johansson) at the [National Archives of Sweden](https://riksarkivet.se/en). About 370 contributors have participated. This release is based on the completed transcriptions as they stood on 25 December 2026. The [source images and collaborative transcriptions are available here](https://fromthepage.com/riksarkivet/i-demokratins-namn).
 
-Version 1.0 covers the whole petition, with 18,735 lists and 350,200 lines, of which 349,989 have a name. Since the volunteers have finished their work, we expect this to be the last large update. Compared with earlier versions, we have filled the cells that volunteers left empty where the handwriting allows it, geocoded the address that each woman wrote, and compared the number of names in each county with the figures that the suffrage association published in 1914.
+The data cover the whole petition, with 18,735 lists and 350,200 lines, of which 349,973 have a name. Since the volunteers have finished their work, we expect this to be the last large update. Compared with earlier versions, we have filled the cells that volunteers left empty where the handwriting allows it, geocoded the address that each woman wrote, and compared the number of names in each county with the figures that the suffrage association published in 1914. Version 1.0.2 improves the coordinates, reviews the least certain AI readings and corrects a few lines that were not women.
 
 <p align="center">
   <img src="assets/suffrage-petitioners-cover.png" alt="Swedish suffragists at the Sixth Conference of the International Woman Suffrage Alliance, Stockholm, 1911" width="720">
@@ -23,7 +23,7 @@ If you use this data, please cite:
   title   = {Swedish Women's Suffrage Petitioners, 1913–14},
   author  = {Bounadi, Monir and Folkestad, Mattias},
   year    = {2026},
-  version = {1.0.1}
+  version = {1.0.2}
 }
 ```
 
@@ -45,37 +45,41 @@ About 370 volunteers read the names in this dataset. In 6,037 cells, out of abou
 
 | Read by | Flags | First name | Last name | Title | Occupation | Address |
 |---|---|---:|---:|---:|---:|---:|
-| Volunteers only | 0 | 348,179 | 348,041 | 295,802 | 80,846 | 336,459 |
-| Volunteers, who were in doubt; AI read it afterwards, their text kept | 1, 2, 10, 11 | 1,077 | 1,482 | 87 | 247 | 1,155 |
-| Volunteers in part, AI filled in the rest | 3 | 60 | 20 | 0 | 0 | 0 |
-| AI only | 4, 5, 6 | 251 | 316 | 70 | 19 | 85 |
-| No value: nothing on the list, or nobody can read it | 7, 8, 9 | 633 | 341 | 54,241 | 269,088 | 12,501 |
+| Volunteers only | 0 | 348,168 | 348,034 | 295,802 | 80,846 | 336,459 |
+| Volunteers, who were in doubt; AI read it afterwards, their text kept | 1, 2, 10, 11 | 1,079 | 1,482 | 87 | 247 | 1,155 |
+| Volunteers in part, AI filled in the rest | 3 | 61 | 21 | 0 | 0 | 0 |
+| AI only | 4, 5, 6 | 247 | 316 | 70 | 19 | 85 |
+| No value: nothing on the list, or nobody can read it | 7, 8, 9 | 645 | 347 | 54,241 | 269,088 | 12,501 |
 
-Researchers who prefer names read by people only can keep the 349,677 lines with `ai_name_used == 0`. The 81 lines with `added_by_ai == 1` are women who appear on a list but whom no volunteer had entered.
+Researchers who prefer names read by people only can keep the 349,679 lines with `ai_name_used == 0`. The 81 lines with `added_by_ai == 1` are women who appear on a list but whom no volunteer had entered.
 
-To learn how often the models are right, we hid names that volunteers had already read. When the two models gave the same answer, they were right in 86 of 89 ordinary cases and in 43 of 50 cases that volunteers had first found difficult. When they gave different answers, the one we chose was right in about half of the cases, so names with flag 5 or 6 are best treated as suggestions. All flags, tests and models are described in [documentation/ai_readings.md](documentation/ai_readings.md). We have not trained any model on the petition.
+To learn how often the models are right, we hid names that volunteers had already read. When the two models gave the same answer, they were right in 86 of 89 ordinary cases and in 43 of 50 cases that volunteers had first found difficult. When they gave different answers, the one we chose was right in about half of the cases. For version 1.0.2 we therefore had these names read a third time, without the earlier readings at hand. Names that the third reading confirmed moved up one flag, and 19 were changed. Those that still have flag 5 or 6 are best treated as suggestions. All flags, tests and models are described in [documentation/ai_readings.md](documentation/ai_readings.md). We have not trained any model on the petition.
 
 ## Comparison with the totals of 1914
 
-In July 1914, two weeks after the petition was handed to parliament, the association published the number of names in each county. The total was 351,454. Our data have 349,989 names, which is 1,465 (0.4 percent) fewer, and in 20 of the 24 counties the difference is about 1 percent or less. The largest gap is in Stockholm, where the city and the county together lack 1,052 names compared with the published figure. We have not been able to explain it. Missing transcriptions are an unlikely reason, since the number of names is stated at the foot of each list, and these numbers sum to within 11 names of our totals in every county.
+On 1 August 1914, a month after the petition was handed to parliament, the association published the number of names in each county. The total was 351,454. Our data have 349,973 names, which is 1,481 (0.4 percent) fewer, and in 20 of the 24 counties the difference is about 1 percent or less. The largest gap is in Stockholm, where the city and the county together lack 1,054 names compared with the published figure. We have looked for the reason and not found it. Missing transcriptions are an unlikely one, since the number of names is stated at the foot of each list, and these numbers sum to within 10 names of our totals in every county.
 
-The comparison also led us to errors of our own. Two lists with 32 women had been dropped from earlier versions because we took them for duplicates, one woman had been left out by mistake, and 11 women had never been entered. They are now in the data. The figures for each county are in [documentation/county_check.md](documentation/county_check.md).
+The comparison also led us to errors of our own. Two lists with 32 women had been dropped from earlier versions because we took them for duplicates, one woman had been left out by mistake, and 11 women had never been entered. They are now in the data. Version 1.0.2 removes 16 lines from the count, because they held a remark, a pair of initials or half of a name, and not a woman of their own (`line_note`). The figures for each county are in [documentation/county_check.md](documentation/county_check.md).
 
 ## Coordinates
 
-The coordinates in `data/geocoding.csv` refer to the address that each woman wrote next to her name, which we could locate for 326,650 signatories (93.3 percent). Another 13,105 wrote no address, or one that cannot be read, and they are placed at the locality in the heading of their list. The variable `precision` tells what the point stands for:
+The coordinates in `data/geocoding.csv` refer to the address that each woman wrote next to her name, which we could locate for 326,729 signatories (93.3 percent). Another 13,105 wrote no address, or one that cannot be read, and they are placed at the locality in the heading of their list. The variable `precision` tells what the point stands for:
 
 | `precision` | Signatories | Percent |
 |---|---:|---:|
-| `house`: house number, Stockholm only | 34,812 | 9.9 |
-| `street` | 69,609 | 19.9 |
-| `place`: village, farm or town | 181,114 | 51.7 |
-| `town`: the street or block is not on the map | 24,216 | 6.9 |
+| `house`: house number | 59,227 | 16.9 |
+| `street`: the street, but not the exact house | 47,745 | 13.6 |
+| `place`: village, farm or town | 178,586 | 51.0 |
+| `town`: the street or block is not on the map | 24,272 | 6.9 |
 | `parish` | 16,899 | 4.8 |
 | `list`: no address, place of the list | 13,105 | 3.7 |
-| `none` | 10,445 | 3.0 |
+| `none` | 10,366 | 3.0 |
 
-Many Swedish place names occur in several parishes, which makes it easy to pick the wrong one. We estimate that about 94 percent of the farms and villages are placed in the right parish, with a 95 percent confidence interval of 92 to 96. The share is lower, 81 percent, among women whom we place in another parish than that of their list. For streets we have no such estimate. The method and the test are described in [documentation/geocoding.md](documentation/geocoding.md).
+Many Swedish place names occur in several parishes, which makes it easy to pick the wrong one. We estimate that about 94 percent of the farms and villages are placed in the right parish, with a 95 percent confidence interval of 92 to 96. The share is lower, 81 percent, among women whom we place in another parish than that of their list. Streets can be checked against the census of 1910, since many women still lived where they had lived three years before. In Malmö, Uppsala and three other towns where the census gives the block, 43 percent lived within 100 meters of our point, compared with 21 percent when we used the middle of the street, as in version 1.0. In Stockholm it is 41 percent. In towns with several parishes, 71 percent lived in the parish that we give. These shares can never reach 100 percent, since many women had moved.
+
+Some women signed from abroad. Five lists came from Bremen, Dresden, England and Alexandria, with 70 names. Another 29 women gave an address abroad on lists in Sweden. The variable `country` tells them apart.
+
+The method and the tests are described in [documentation/geocoding.md](documentation/geocoding.md).
 
 ## Data construction
 
@@ -136,6 +140,7 @@ Important variables in `individuals.csv` include:
 - `added_by_ai`, `ai_name_used`, `ai_used`: the line, a name on it, or any value on it comes from AI.
 - `line_on_list`: place of the line on the list, from the top.
 - `crossed_out`: the name is crossed out on the list and left blank.
+- `line_note`: why a line holds no woman of her own, or that her name takes two lines.
 - `first_name_transcribed`, `last_name_transcribed`: names as transcribed.
 - `title_transcribed`, `occupation_transcribed`, `address_transcribed`: source fields as transcribed.
 - `title_harmonized`, `occupation_harmonized`: harmonized title and occupation strings.
@@ -196,7 +201,7 @@ keep if AINAME == 0 & inlist(GEOPREC, 1, 2, 3)
 
 ## License
 
-The data are released under CC0 1.0, with one exception: the coordinates. Some of them come from OpenStreetMap, whose license requires that a database built on it stays open. `data/geocoding.csv`, the coordinates in `data/lists.csv`, and the variables `PLACELAT`, `PLACELON`, `LAT`, `LON`, `GEOPREC`, `GEOBASIS`, `PARISH14` and `PARCODE` in the IPUMS-style file are therefore under the Open Database License (ODbL) 1.0. Papers, maps and tables made with them only need the attribution in [LICENSE-geocoding.md](LICENSE-geocoding.md).
+The data are released under CC0 1.0, with one exception: the coordinates. Some of them come from OpenStreetMap, whose license requires that a database built on it stays open. `data/geocoding.csv`, the coordinates in `data/lists.csv`, and the variables `PLACELAT`, `PLACELON`, `LAT`, `LON`, `GEOPREC`, `GEOBASIS`, `PARISH14`, `PARCODE`, `PARFROM` and `COUNTRY` in the IPUMS-style file are therefore under the Open Database License (ODbL) 1.0. Papers, maps and tables made with them only need the attribution in [LICENSE-geocoding.md](LICENSE-geocoding.md).
 
 The SwedPop PDF in `documentation/hisco/` is third-party documentation, included unchanged. It remains attributable to SwedPop/CEDAR and its named author.
 
@@ -207,6 +212,17 @@ Image source: [Folkestad, Mattias. *Power and Politics: Essays in Applied Microe
 The reproduction is from Eva Andén's collection A 67:6, KvinnSam, Göteborgs universitetsbibliotek. It shows Stockholm during the Sixth Conference of the International Woman Suffrage Alliance, 12–17 June 1911. The superimposed signatures are from the 1913–14 mass petition and were written by women in the image: Märta Tamm, Lydia Mattsson, Beth Hennings, Elin Odencrantz, Karin Pettersson, Alfhild Lamm, Barbro Wästberg, Elin Svanström, Eva Andén, Emmy Helander, Ida Fischer, and Maja Cronquist.
 
 ## Version history
+
+### Version 1.0.2
+
+- Better coordinates for 57,297 women. For 51,349 women outside Stockholm, the point now follows the house number, where earlier versions used the middle of the street. The same number is on the map for 25,012 of them. In Stockholm, 3,333 women now stand beside the block that the calendar of 1914 gives for their house. 2,189 women have moved more than 3 km, mostly because the earlier place was a namesake.
+- The parish of 1914 has changed for 17,549 women, mostly in towns with several parishes. New column `parish_from`.
+- New column `country`. 94 women signed from abroad.
+- Streets that no longer exist now have `precision` equal to `street`. It used to be `place`.
+- The names with flag 5 or 6 were read a third time. 19 names have changed, and the third reading is in `data/ai_readings.csv`.
+- 16 lines no longer count as women, so the number of names is 349,973 instead of 349,989. New column `line_note`. No line was removed, and all `entry_id` are the same.
+- Three lists from Stockholm were headed by Malmöhus county. `county` is now Stockholm.
+- The table of 1914 is in no. 15 of the journal, not no. 14.
 
 ### Version 1.0.1
 

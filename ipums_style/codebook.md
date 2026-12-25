@@ -1,6 +1,6 @@
 # Codebook: petition1913
 
-One line per signature on the Swedish women's suffrage petition of 1913-14. 350,200 lines, 40 variables. Version 1.0, December 2026.
+One line per signature on the Swedish women's suffrage petition of 1913-14. 350,200 lines, 43 variables. Version 1.0.2, December 2026.
 
 The names of the variables follow IPUMS where IPUMS has the same variable (SERIAL, PERNUM, NAMEFRST, NAMELAST, MARST, OCCHISCO, AGE, BIRTHYR). The file is not made or endorsed by IPUMS.
 
@@ -20,8 +20,8 @@ The names of the variables follow IPUMS where IPUMS has the same variable (SERIA
 | PLACE | text | 349,347 | Place in the heading of the list, harmonized |
 | PLACELAT | number | 349,963 | Latitude of the place in the heading |
 | PLACELON | number | 349,963 | Longitude of the place in the heading |
-| NAMEFRST | text | 349,489 | First name |
-| NAMELAST | text | 349,799 | Last name |
+| NAMEFRST | text | 349,477 | First name |
+| NAMELAST | text | 349,793 | Last name |
 | TITLE | text | 295,917 | Title as written (Fru, Fröken ...) |
 | TITLESTD | text | 296,027 | Title, harmonized |
 | MARST | number | 350,200 | Marital status inferred from the title, codes as in IPUMS International |
@@ -29,16 +29,19 @@ The names of the variables follow IPUMS where IPUMS has the same variable (SERIA
 | OCCSTD | text | 79,101 | Occupation, harmonized |
 | OCCHISCO | number | 350,200 | Occupation in HISCO, as coded by SwedPop; -1 no occupation recorded, 99999 unclear; empty if no code was found |
 | ADDRESS | text | 337,661 | Address as written |
-| LAT | number | 339,755 | Latitude of the address (WGS 84), open geocoding, licence ODbL |
-| LON | number | 339,755 | Longitude of the address (WGS 84), open geocoding, licence ODbL |
+| LAT | number | 339,834 | Latitude of the address (WGS 84), open geocoding, licence ODbL |
+| LON | number | 339,834 | Longitude of the address (WGS 84), open geocoding, licence ODbL |
 | GEOPREC | number | 350,200 | What the point stands for |
 | GEOBASIS | number | 350,200 | What the point is based on |
 | PARISH14 | text | 339,741 | Parish of 1914 in which the point lies |
 | PARCODE | text | 339,741 | Code of the parish of 1914 in the National Archives of Sweden |
+| PARFROM | number | 350,200 | How the parish of 1914 was found |
+| COUNTRY | text | 339,837 | Country of the address, today; empty if she could not be located |
 | AGE | number | 648 | Age in years, where written |
 | BIRTHYR | number | 5,325 | Year of birth, where written |
 | CONTRIB | number | 350,188 | Contribution in Swedish kronor; an empty cell on the list counts as 0 |
 | CROSSED | number | 350,200 | The name is crossed out on the list |
+| LINENOTE | text | 19 | Why a line holds no woman of her own, or that her name takes two lines |
 | QNAMEFRST | number | 350,200 | Where the first name comes from |
 | QNAMELAST | number | 350,200 | Where the last name comes from |
 | QTITLE | number | 350,200 | Where the title comes from |
@@ -56,7 +59,7 @@ County (län) in the heading of the list, numbers as used by Statistics Sweden b
 | Code | Label | Lines |
 |---:|---|---:|
 | 1 | Stockholms län | 13,073 |
-| 2 | Stockholms överståthållarskap | 50,448 |
+| 2 | Stockholms överståthållarskap | 50,484 |
 | 3 | Uppsala län | 7,836 |
 | 4 | Södermanlands län | 10,837 |
 | 5 | Östergötlands län | 12,925 |
@@ -66,7 +69,7 @@ County (län) in the heading of the list, numbers as used by Statistics Sweden b
 | 9 | Gotlands län | 1,238 |
 | 10 | Blekinge län | 10,135 |
 | 11 | Kristianstads län | 9,779 |
-| 12 | Malmöhus län | 39,281 |
+| 12 | Malmöhus län | 39,245 |
 | 13 | Hallands län | 4,513 |
 | 14 | Göteborgs och Bohus län | 32,538 |
 | 15 | Älvsborgs län | 12,017 |
@@ -102,13 +105,13 @@ What the point stands for.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | House number | 34,812 |
-| 2 | Street | 69,609 |
-| 3 | Village, farm or other named place | 181,114 |
+| 1 | House number | 59,227 |
+| 2 | Street, but not the exact house | 47,745 |
+| 3 | Village, farm or other named place | 178,586 |
 | 4 | Parish | 16,899 |
-| 5 | Town: street or block not found | 24,216 |
+| 5 | Town: street or block not found | 24,272 |
 | 6 | Place in the heading of the list, because no address was written | 13,105 |
-| 9 | Not located | 10,445 |
+| 9 | Not located | 10,366 |
 
 ## GEOBASIS
 
@@ -116,10 +119,20 @@ What the point is based on.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 1 | Address | 222,747 |
-| 2 | Address, which is the same place as the heading of the list | 103,903 |
+| 1 | Address | 224,534 |
+| 2 | Address, which is the same place as the heading of the list | 102,195 |
 | 3 | Heading of the list | 13,105 |
-| 9 | Not located | 10,445 |
+| 9 | Not located | 10,366 |
+
+## PARFROM
+
+How the parish of 1914 was found.
+
+| Code | Label | Lines |
+|---:|---|---:|
+| 1 | The map of parishes: the parish around the point | 235,779 |
+| 2 | The census of 1910: the parish where most women with addresses nearby are recorded | 103,962 |
+| 9 | Not located | 10,459 |
 
 ## CROSSED
 
@@ -127,8 +140,8 @@ The name is crossed out on the list.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 0 | No | 350,124 |
-| 1 | Yes | 76 |
+| 0 | No | 350,123 |
+| 1 | Yes | 77 |
 
 ## QNAMEFRST
 
@@ -136,18 +149,18 @@ Where the first name comes from.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 0 | Volunteers, no doubt marked, not read by AI | 348,179 |
+| 0 | Volunteers, no doubt marked, not read by AI | 348,168 |
 | 1 | Volunteers in doubt, then read by AI: same reading | 281 |
-| 2 | Volunteers in doubt, then read by AI: other reading, volunteers' text kept | 709 |
-| 3 | Volunteers read a part, then AI completed it | 60 |
-| 4 | AI only, high certainty | 114 |
-| 5 | AI only, medium certainty | 44 |
-| 6 | AI only, low certainty | 93 |
-| 7 | No value on the list: empty, or only a remark (checked by AI) | 427 |
-| 8 | Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv) | 206 |
+| 2 | Volunteers in doubt, then read by AI: other reading, volunteers' text kept | 708 |
+| 3 | Volunteers read a part, then AI completed it | 61 |
+| 4 | AI only, high certainty | 140 |
+| 5 | AI only, medium certainty | 51 |
+| 6 | AI only, low certainty | 56 |
+| 7 | No value on the list: empty, or only a remark (checked by AI) | 441 |
+| 8 | Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv) | 204 |
 | 9 | Empty in the transcription, not read by AI | 0 |
 | 10 | Volunteers in doubt, AI gave no usable reading, volunteers' text kept | 59 |
-| 11 | Volunteers' text, moved from another column by AI | 28 |
+| 11 | Volunteers' text, moved from another column or line by AI | 31 |
 
 ## QNAMELAST
 
@@ -155,18 +168,18 @@ Where the last name comes from.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 0 | Volunteers, no doubt marked, not read by AI | 348,041 |
+| 0 | Volunteers, no doubt marked, not read by AI | 348,034 |
 | 1 | Volunteers in doubt, then read by AI: same reading | 338 |
-| 2 | Volunteers in doubt, then read by AI: other reading, volunteers' text kept | 1,010 |
-| 3 | Volunteers read a part, then AI completed it | 20 |
-| 4 | AI only, high certainty | 142 |
-| 5 | AI only, medium certainty | 41 |
-| 6 | AI only, low certainty | 133 |
-| 7 | No value on the list: empty, or only a remark (checked by AI) | 158 |
-| 8 | Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv) | 166 |
+| 2 | Volunteers in doubt, then read by AI: other reading, volunteers' text kept | 1,009 |
+| 3 | Volunteers read a part, then AI completed it | 21 |
+| 4 | AI only, high certainty | 171 |
+| 5 | AI only, medium certainty | 53 |
+| 6 | AI only, low certainty | 92 |
+| 7 | No value on the list: empty, or only a remark (checked by AI) | 165 |
+| 8 | Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv) | 165 |
 | 9 | Empty in the transcription, not read by AI | 17 |
 | 10 | Volunteers in doubt, AI gave no usable reading, volunteers' text kept | 65 |
-| 11 | Volunteers' text, moved from another column by AI | 69 |
+| 11 | Volunteers' text, moved from another column or line by AI | 70 |
 
 ## QTITLE
 
@@ -185,7 +198,7 @@ Where the title comes from.
 | 8 | Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv) | 31 |
 | 9 | Empty in the transcription, not read by AI | 54,210 |
 | 10 | Volunteers in doubt, AI gave no usable reading, volunteers' text kept | 14 |
-| 11 | Volunteers' text, moved from another column by AI | 4 |
+| 11 | Volunteers' text, moved from another column or line by AI | 4 |
 
 ## QOCC
 
@@ -204,7 +217,7 @@ Where the occupation comes from.
 | 8 | Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv) | 68 |
 | 9 | Empty in the transcription, not read by AI | 269,020 |
 | 10 | Volunteers in doubt, AI gave no usable reading, volunteers' text kept | 62 |
-| 11 | Volunteers' text, moved from another column by AI | 1 |
+| 11 | Volunteers' text, moved from another column or line by AI | 1 |
 
 ## QADDRESS
 
@@ -223,7 +236,7 @@ Where the address comes from.
 | 8 | Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv) | 112 |
 | 9 | Empty in the transcription, not read by AI | 12,389 |
 | 10 | Volunteers in doubt, AI gave no usable reading, volunteers' text kept | 271 |
-| 11 | Volunteers' text, moved from another column by AI | 2 |
+| 11 | Volunteers' text, moved from another column or line by AI | 2 |
 
 ## QROW
 
@@ -249,8 +262,8 @@ First or last name is from AI, wholly or in part (Q flag 3 to 6).
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 0 | No | 349,677 |
-| 1 | Yes | 523 |
+| 0 | No | 349,679 |
+| 1 | Yes | 521 |
 
 ## AIUSED
 
@@ -258,8 +271,8 @@ Any value on the line is from AI, wholly or in part.
 
 | Code | Label | Lines |
 |---:|---|---:|
-| 0 | No | 349,656 |
-| 1 | Yes | 544 |
+| 0 | No | 349,658 |
+| 1 | Yes | 542 |
 
 ## OCCHISCO
 

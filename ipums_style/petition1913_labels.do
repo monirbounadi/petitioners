@@ -1,6 +1,6 @@
 * Reads petition1913.csv and puts the labels on. Run in the folder of the file.
 clear
-import delimited "petition1913.csv", varnames(1) case(preserve) encoding("utf-8") stringcols(5 6 10 13 14 15 16 18 19 21 26 27) clear
+import delimited "petition1913.csv", varnames(1) case(preserve) encoding("utf-8") stringcols(5 6 10 13 14 15 16 18 19 21 26 27 29 34) clear
 label variable YEAR "Year of the petition (signatures were collected in 1913 and 1914)"
 label variable SERIAL "List number: last three digits of the archive volume, then four digits for the i"
 label variable PERNUM "Number of the signature within the list; SERIAL and PERNUM together identify a l"
@@ -31,33 +31,38 @@ label variable ADDRESS "Address as written"
 label variable LAT "Latitude of the address (WGS 84), open geocoding, licence ODbL"
 label variable LON "Longitude of the address (WGS 84), open geocoding, licence ODbL"
 label variable GEOPREC "What the point stands for"
-label define GEOPREC_lbl 1 "House number" 2 "Street" 3 "Village, farm or other named place" 4 "Parish" 5 "Town: street or block not found" 6 "Place in the heading of the list, because no address was written" 9 "Not located"
+label define GEOPREC_lbl 1 "House number" 2 "Street, but not the exact house" 3 "Village, farm or other named place" 4 "Parish" 5 "Town: street or block not found" 6 "Place in the heading of the list, because no address was written" 9 "Not located"
 label values GEOPREC GEOPREC_lbl
 label variable GEOBASIS "What the point is based on"
 label define GEOBASIS_lbl 1 "Address" 2 "Address, which is the same place as the heading of the list" 3 "Heading of the list" 9 "Not located"
 label values GEOBASIS GEOBASIS_lbl
 label variable PARISH14 "Parish of 1914 in which the point lies"
 label variable PARCODE "Code of the parish of 1914 in the National Archives of Sweden"
+label variable PARFROM "How the parish of 1914 was found"
+label define PARFROM_lbl 1 "The map of parishes: the parish around the point" 2 "The census of 1910: the parish where most women with addresses nearby are recorded" 9 "Not located"
+label values PARFROM PARFROM_lbl
+label variable COUNTRY "Country of the address, today; empty if she could not be located"
 label variable AGE "Age in years, where written"
 label variable BIRTHYR "Year of birth, where written"
 label variable CONTRIB "Contribution in Swedish kronor; an empty cell on the list counts as 0"
 label variable CROSSED "The name is crossed out on the list"
 label define CROSSED_lbl 0 "No" 1 "Yes"
 label values CROSSED CROSSED_lbl
+label variable LINENOTE "Why a line holds no woman of her own, or that her name takes two lines"
 label variable QNAMEFRST "Where the first name comes from"
-label define QNAMEFRST_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column by AI"
+label define QNAMEFRST_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column or line by AI"
 label values QNAMEFRST QNAMEFRST_lbl
 label variable QNAMELAST "Where the last name comes from"
-label define QNAMELAST_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column by AI"
+label define QNAMELAST_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column or line by AI"
 label values QNAMELAST QNAMELAST_lbl
 label variable QTITLE "Where the title comes from"
-label define QTITLE_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column by AI"
+label define QTITLE_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column or line by AI"
 label values QTITLE QTITLE_lbl
 label variable QOCC "Where the occupation comes from"
-label define QOCC_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column by AI"
+label define QOCC_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column or line by AI"
 label values QOCC QOCC_lbl
 label variable QADDRESS "Where the address comes from"
-label define QADDRESS_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column by AI"
+label define QADDRESS_lbl 0 "Volunteers, no doubt marked, not read by AI" 1 "Volunteers in doubt, then read by AI: same reading" 2 "Volunteers in doubt, then read by AI: other reading, volunteers' text kept" 3 "Volunteers read a part, then AI completed it" 4 "AI only, high certainty" 5 "AI only, medium certainty" 6 "AI only, low certainty" 7 "No value on the list: empty, or only a remark (checked by AI)" 8 "Unreadable, left empty (a weak AI suggestion may stand in ai_readings.csv)" 9 "Empty in the transcription, not read by AI" 10 "Volunteers in doubt, AI gave no usable reading, volunteers' text kept" 11 "Volunteers' text, moved from another column or line by AI"
 label values QADDRESS QADDRESS_lbl
 label variable QROW "Whole line read by AI: the woman is on the list but volunteers did not transcrib"
 label define QROW_lbl 0 "No" 1 "Yes"
